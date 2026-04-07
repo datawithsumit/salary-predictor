@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html >
+<!--From https://codepen.io/frytyler/pen/EGdtg-->
+<head>
+  <meta charset="UTF-8">
+  <title>ML API</title>
+  <link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Arimo' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Hind:300' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  
+</head>
+
+<body>
+ <div class="login">
+	<h1>Salary Predictor System</h1>
+
+     <!-- Main Input For Receiving Query to our ML -->
+    <form action="{{ url_for('predict')}}"method="post">
+    	<label>Experience (in years)</label>
+      <input type="number" name="experience" placeholder="Enter experience" min="0" required />
+      <label>Test Score (out of 10)</label>
+      <input type="number" name="test_score" placeholder="Enter test score" min="0" max="10" required />
+		  <label>Interview Score (out of 10)</label>
+      <input type="number" name="interview_score" placeholder="Enter interview score" min="0" max="10" required />
+      <label>Skill Level</label>
+      <select name="skill_level" required>
+        <option value="1">Beginner</option>
+        <option value="2">Intermediate</option>
+        <option value="3">Advanced</option>
+      </select>
+
+        <button type="submit" class="btn btn-primary btn-block btn-large">Predict</button>
+    </form>
+
+   <br>
+   <br>
+   <h2>{{ prediction_text }}</h2>
+   <h3>Last 5 Predictions</h3>
+
+    <ul>
+    {% for item in history %}
+    <li>
+        Exp: {{ item.exp }},
+        Test: {{ item.test }},
+        Interview: {{ item.interview }},
+        Skill: {{ item.skill }},
+        Salary: ₹ {{ item.salary }}
+    </li>
+    {% endfor %}
+    </ul>
+
+ </div>
+
+
+</body>
+</html>
